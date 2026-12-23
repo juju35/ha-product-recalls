@@ -243,7 +243,7 @@ The card is one classic script, `custom_components/product_recalls/frontend/prod
 
 1. Bump the version in `custom_components/product_recalls/manifest.json`, `const.py` and `PRODUCT_RECALLS_CARD_VERSION` in the card
 2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-product-recalls/blob/main/CHANGELOG.md)
-3. Merge a `feat` or `fix` pull request: the **Release** workflow creates the tag and the GitHub release with the changelog sections as notes
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it creates the tag and the GitHub release with the changelog sections as notes
 
 ## Translations
 
