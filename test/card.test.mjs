@@ -36,8 +36,8 @@ function load() {
   return { context, registry };
 }
 
-const TOASTER = { reference: 'R1', name: 'Belmont T200 toaster', brand: 'Belmont', category: 'appareils électriques, outils', risks: ['Fire'], actions: ['Stop using it', 'Bring it back'], compensation: 'Refund', end: '2027-03-31', phone: '0800 00 00 00', url: 'https://example.org/r1', published: '2026-12-21', device: { name: 'Toaster plug', model: 'T200-B', area: 'Kitchen' } };
-const CHARGER = { reference: 'R2', name: 'Norvik charger', brand: 'Norvik', category: '', risks: [], actions: [], device: { name: 'Charger', model: 'N45' } };
+const TOASTER = { reference: 'R1', name: 'Belmont T200 toaster', brand: 'Belmont', category: 'appareils électriques, outils', risks: ['Fire'], actions: ['Stop using it', 'Bring it back'], compensation: 'Refund', end: '2027-03-31', phone: '0800 00 00 00', url: 'https://example.org/r1', published: '2026-12-21', devices: [{ name: 'Toaster plug', model: 'T200-B', area: 'Kitchen' }] };
+const CHARGER = { reference: 'R2', name: 'Norvik charger', brand: 'Norvik', category: '', risks: [], actions: [], devices: [{ name: 'Charger', model: 'N45' }] };
 const LAMP = { reference: 'R3', name: 'Night light', brand: 'Little Moon', category: 'jouets', risks: ['Choking'], actions: [], published: '2026-12-22' };
 
 function hass(lists = {}, { language = 'en', dark = false } = {}) {
@@ -101,12 +101,12 @@ test('no entity yet, a title of your own, night with a dark theme or forced', ()
 
 test('mini card: zoomed it is the full card, folded again by a click elsewhere', () => {
   const card = render(hass(), { type: 'product-recalls-mini-card' });
-  assert.doesNotMatch(html(card), /class="bod"/);
+  assert.doesNotMatch(html(card), /class="(?:bod|list)"/);
   card._zoomed = true;
   card._show({});
-  assert.match(html(card), /class="bod"/);
+  assert.match(html(card), /class="(?:bod|list)"/);
   card._onOutside({ composedPath: () => [] });
-  assert.doesNotMatch(html(card), /class="bod"/);
+  assert.doesNotMatch(html(card), /class="(?:bod|list)"/);
 });
 
 test('another entity of the home does not redraw the card, one of its own does', () => {
@@ -152,6 +152,18 @@ test('the status: a brand to check, nothing recalled, no data yet', () => {
   const clear = html(render(hass({ recalled: [], to_check: [] })));
   assert.match(clear, /banner ok".*No recall.*None of your devices is recalled/s);
   assert.doesNotMatch(clear, /f-recall/);
+});
+
+test('an unavailable register never says that all is well', () => {
+  const h = hass();
+  for (const id of Object.keys(h.states)) h.states[id] = { state: 'unavailable', attributes: {} };
+  assert.match(html(render(h)), /banner na".*The register could not be read/s);
+  assert.doesNotMatch(html(render(h)), /None of your devices is recalled/);
+});
+
+test('every device of the recalled model is named', () => {
+  const twins = { ...TOASTER, devices: [...TOASTER.devices, { name: 'Office plug', model: 'T200-B' }] };
+  assert.match(html(render(hass({ recalled: [twins] }))), /Toaster plug · Kitchen, Office plug/);
 });
 
 test('a sheet: its steps, the next one, back to the list; closed by a click elsewhere', () => {

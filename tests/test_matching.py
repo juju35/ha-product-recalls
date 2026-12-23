@@ -39,8 +39,10 @@ def test_match() -> None:
     recalls = [Recall("R1", "Toaster", "Belmont", "T200-B"), Recall("R2", "Kettle", "Belmont", "K10-X")]
     toaster = Device("1", "Toaster", "BELMONT SAS", ("", "T200-B"))
     other = Device("2", "Plug", "Norvik", ("T200-B",))
-    found = [(recall.reference, device.id, exact) for recall, device, exact in match(recalls, [other, toaster])]
-    assert found == [("R1", "1", True), ("R2", "1", False)]
+    twin = Device("3", "Toaster of the office", "Belmont", ("T200-B",))
+    found = [(r.reference, [d.id for d in owned], exact) for r, owned, exact in match(recalls, [other, toaster, twin])]
+    # Every device of the recalled model; a single one when only the brand matches.
+    assert found == [("R1", ["1", "3"], True), ("R2", ["1"], False)]
 
 
 def test_parse() -> None:

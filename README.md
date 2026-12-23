@@ -89,7 +89,7 @@ Or manually:
 | Recalls of followed brands | how many | `recalls`: at most 20, over a year |
 | Devices compared | how many | `updated` |
 
-Each recall has its `reference`, `name`, `brand`, `references`, `risks`, `reason`, `actions`, `compensation`, `end`, `phone`, `published`, `url`, and the `device` it was found with. These lists are for the card and are not recorded in the database.
+Each recall has its `reference`, `name`, `brand`, `references`, `risks`, `reason`, `actions`, `compensation`, `end`, `phone`, `published`, `url`, and the `devices` it was found with. These lists are for the card and are not recorded in the database.
 
 ### Actions
 

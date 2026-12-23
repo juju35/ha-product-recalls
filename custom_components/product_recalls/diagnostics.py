@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import RecallsConfigEntry
 
-TO_REDACT = {"device"}
+TO_REDACT = {"devices"}
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: RecallsConfigEntry) -> dict[str, Any]:

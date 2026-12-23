@@ -134,22 +134,25 @@ class RecallsCoordinator(DataUpdateCoordinator[RecallsData]):
         handled, shown = set(self._handled), set()
         per_brand: dict[str, int] = {}
 
-        def row(recall: Recall, device: Device | None = None) -> dict[str, Any]:
+        def row(recall: Recall, found: list[Device] | None = None) -> dict[str, Any]:
             shown.add(recall.reference)
             out: dict[str, Any] = asdict(recall)
-            if device:
-                out["device"] = {"id": device.id, "name": device.name, "model": device.model, "area": device.area}
+            if found:
+                out["devices"] = [
+                    {"id": device.id, "name": device.name, "model": device.model, "area": device.area}
+                    for device in found
+                ]
             return out
 
         newest = sorted(self._products, key=lambda recall: recall.published or "", reverse=True)
-        for recall, device, exact in match(newest, devices):
+        for recall, found, exact in match(newest, devices):
             if recall.reference in handled:
                 continue
             if exact:
-                data.recalled.append(row(recall, device))
+                data.recalled.append(row(recall, found))
             elif (recall.published or "") >= recent and per_brand.get(recall.brand, 0) < CHECK_PER_BRAND:
                 per_brand[recall.brand] = per_brand.get(recall.brand, 0) + 1
-                data.to_check.append(row(recall, device))
+                data.to_check.append(row(recall, found))
         for recall in sorted(self._followed, key=lambda recall: recall.published or "", reverse=True):
             if len(data.followed) >= FOLLOWED_MAX:
                 break

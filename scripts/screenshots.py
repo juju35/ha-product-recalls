@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the README captures of the Product Recalls cards (light and dark twins, PNG stills and GIF animations).
+"""Render the README captures of the Product Recalls cards (light and dark, PNG and GIF).
 
 The card file is loaded in a bare page with a mock `hass` (neutral, made-up data) and the Home Assistant theme
 variables, then captured with Playwright. Animations are frozen for the stills and stepped frame by frame for the

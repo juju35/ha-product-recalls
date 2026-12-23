@@ -84,19 +84,19 @@ def reference_key(model: str) -> str | None:
     return key if len(key) >= 3 and any(char.isdigit() for char in key) else None
 
 
-def match(recalls: Iterable[Recall], devices: Iterable[Device]) -> list[tuple[Recall, Device, bool]]:
-    """The recalls of the brands of the home, each with a device, and whether its very model is recalled."""
+def match(recalls: Iterable[Recall], devices: Iterable[Device]) -> list[tuple[Recall, list[Device], bool]]:
+    """The recalls of the brands of the home, each with every device of that very model, else with one of the brand."""
     brands: dict[str, list[tuple[tuple[str, ...], Device]]] = {}
     for device in devices:
         if key := brand_key(device.manufacturer):
             brands.setdefault(key[0], []).append((key, device))
-    found: list[tuple[Recall, Device, bool]] = []
+    found: list[tuple[Recall, list[Device], bool]] = []
     for recall in recalls:
         key = brand_key(recall.brand)
         owned = [device for other, device in brands.get(key[0], []) if same_brand(key, other)] if key else []
         if not owned:
             continue
         known = references(f"{recall.references} {recall.name}")
-        exact = next((device for device in owned if any(reference_key(m) in known for m in device.models)), None)
-        found.append((recall, exact or owned[0], exact is not None))
+        exact = [device for device in owned if any(reference_key(model) in known for model in device.models)]
+        found.append((recall, exact or owned[:1], bool(exact)))
     return found
