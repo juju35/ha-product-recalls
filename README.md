@@ -20,8 +20,8 @@ The comparison is made **inside Home Assistant**: the list of your devices is ne
 
 | Card | Type | What it shows |
 |---|---|---|
-| [Product Recalls](#screenshots) | `custom:product-recalls-card` | The recalled products of the home first, with what to do; then the recalls of a brand you own, and those of the brands you follow. A tap opens the sheet of a recall. |
-| [Product Recalls mini](#mini-card) | `custom:product-recalls-mini-card` | The state on one banner and the most serious recall under it, with a zoom to the full card. |
+| [Product Recalls](#product-recalls) | `custom:product-recalls-card` | The recalled products of the home first, with what to do; then the recalls of a brand you own, and those of the brands you follow. A tap opens the sheet of a recall. |
+| [Product Recalls mini](#product-recalls-mini) | `custom:product-recalls-mini-card` | The state on one banner and the most serious recall under it, with a zoom to the full card. |
 
 | Card | Mini card |
 |---|---|
@@ -32,10 +32,20 @@ The comparison is made **inside Home Assistant**: the list of your devices is ne
 - **Exact model**: a device whose brand and whole reference are in a recall turns the **Recalled product at home** sensor on
 - **To check**: the latest recalls of a brand you own, when the model is another one or is not known
 - **Brands to follow**, for what has no device in Home Assistant: food, toys, tools, cosmetics
-- **What to do**, step by step: stop using it, bring it back, how and until when you are refunded, with the official sheet and the phone number
-- **Handled**: a recall dealt with goes away, on every dashboard, and stays away
 - New devices are compared as soon as they are added
 - Set up from the interface, 22 languages, no account and no key
+
+### Product Recalls
+
+- The recalled products of the home first, then the recalls to check, then those of the brands you follow
+- A tap opens the sheet of a recall: the risk, **what to do** step by step (stop using it, bring it back, how and until when you are refunded), the official sheet and the phone number
+- **Handled**: a recall dealt with goes away, on every dashboard, and stays away
+- Illustrated header, by day or by night with a dark theme; `prefers-reduced-motion` honoured
+
+### Product Recalls mini
+
+- The state of the home on the banner, and the most serious recall under it
+- A button opens the full card
 
 ## Prerequisites
 
@@ -209,6 +219,7 @@ With `prefers-reduced-motion`, everything stays still.
 - **Brands** are compared by their first words, without accents or company names: « Xiaomi Communications Co., Ltd. » and « Xiaomi » are the same, « One » and « OnePlus » are not
 - **Models** have to match as a whole: « T200-B » is found in « T 200 B », « T200 » is not found in « T2000 ». A model without a digit, or shorter than three characters, is too vague: its recalls are only « to check »
 - Many devices report the chip or the module inside instead of the product: **no recall found does not mean that none exists**. When in doubt, look at [the register](https://rappel.conso.gouv.fr/)
+- Data: [RappelConso](https://rappel.conso.gouv.fr/), published on data.economie.gouv.fr under the French Open Licence (Etalab). This project is not affiliated with it. The brands and products of the screenshots are fictional.
 
 To debug:
 
@@ -265,10 +276,6 @@ The integration and the card follow the language of Home Assistant. Currently su
 | Ελληνικά | `el` |
 
 Contributions for additional languages are welcome!
-
-## Credits
-
-Data: [RappelConso](https://rappel.conso.gouv.fr/), published on data.economie.gouv.fr under the French Open Licence (Etalab). This project is not affiliated with it. The brands and products of the screenshots are fictional.
 
 ## License
 
