@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 - 2026-12-23
+
+### Features
+- **Recalled products among your devices**: the brand and the model are compared inside Home Assistant with the French register RappelConso.
+- **Recalls to check** for the brands you own, and **brands to follow**, food included.
+- Actions to mark a recall as handled, or to show it again.
+- **Product Recalls Card** (`custom:product-recalls-card`): the risk, what to do step by step, the refund, the official sheet and the phone number.
+- **Product Recalls Mini Card** (`custom:product-recalls-mini-card`), with a zoom to the full card.
+- Illustrated header with a recall scanner, night with a dark theme, 22 languages.

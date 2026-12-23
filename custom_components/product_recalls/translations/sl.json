@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Odpoklici izdelkov",
+        "description": "Znamka in model vaših naprav se v Home Assistant primerjata z odpoklici, objavljenimi v Franciji.",
+        "data": {
+          "brands": "Spremljane znamke",
+          "months": "Odpoklici zadnjih mesecev"
+        },
+        "data_description": {
+          "brands": "Znamke brez naprave tukaj, na primer živila ali igrače. Njihova imena se pošljejo storitvi."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Odpoklici izdelkov",
+        "data": {
+          "brands": "Spremljane znamke",
+          "months": "Odpoklici zadnjih mesecev"
+        },
+        "data_description": {
+          "brands": "Znamke brez naprave tukaj, na primer živila ali igrače. Njihova imena se pošljejo storitvi."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Odpoklican izdelek doma"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Odpoklicani izdelki"
+      },
+      "to_check": {
+        "name": "Odpoklici za preverjanje"
+      },
+      "followed": {
+        "name": "Odpoklici spremljanih znamk"
+      },
+      "compared": {
+        "name": "Primerjane naprave"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Označi odpoklic kot urejen",
+      "description": "Skrije odpoklic, ko je izdelek vrnjen, popravljen ali zavržen.",
+      "fields": {
+        "reference": {
+          "name": "Oznaka",
+          "description": "Oznaka odpoklica, kot v atributih senzorjev."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Oznaka",
+          "description": "Oznaka odpoklica, kot v atributih senzorjev."
+        }
+      },
+      "name": "Znova prikaži odpoklic",
+      "description": "Vrne odpoklic, označen kot urejen."
+    }
+  }
+}

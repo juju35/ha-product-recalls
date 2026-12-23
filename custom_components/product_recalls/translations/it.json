@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Richiami di prodotti",
+        "description": "Marca e modello dei tuoi dispositivi sono confrontati in Home Assistant con i richiami pubblicati in Francia.",
+        "data": {
+          "brands": "Marche da seguire",
+          "months": "Richiami degli ultimi mesi"
+        },
+        "data_description": {
+          "brands": "Marche senza dispositivo qui, per esempio alimenti o giocattoli. I loro nomi vengono inviati al servizio."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Richiami di prodotti",
+        "data": {
+          "brands": "Marche da seguire",
+          "months": "Richiami degli ultimi mesi"
+        },
+        "data_description": {
+          "brands": "Marche senza dispositivo qui, per esempio alimenti o giocattoli. I loro nomi vengono inviati al servizio."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Prodotto richiamato in casa"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Prodotti richiamati"
+      },
+      "to_check": {
+        "name": "Richiami da verificare"
+      },
+      "followed": {
+        "name": "Richiami delle marche seguite"
+      },
+      "compared": {
+        "name": "Dispositivi confrontati"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Segna un richiamo come gestito",
+      "description": "Nasconde un richiamo quando il prodotto è stato reso, riparato o buttato.",
+      "fields": {
+        "reference": {
+          "name": "Riferimento",
+          "description": "Riferimento del richiamo, come negli attributi dei sensori."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Riferimento",
+          "description": "Riferimento del richiamo, come negli attributi dei sensori."
+        }
+      },
+      "name": "Mostra di nuovo un richiamo",
+      "description": "Ripristina un richiamo segnato come gestito."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "domain": "product_recalls",
+  "name": "Product Recalls",
+  "after_dependencies": ["frontend", "lovelace"],
+  "categories": ["local_services", "security_safety"],
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/juju35/ha-product-recalls",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/juju35/ha-product-recalls/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

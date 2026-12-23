@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Rappels produits",
+        "description": "La marque et le modèle de vos appareils sont comparés aux rappels publiés en France, dans Home Assistant.",
+        "data": {
+          "brands": "Marques à suivre",
+          "months": "Rappels des derniers mois"
+        },
+        "data_description": {
+          "brands": "Marques sans appareil ici, par exemple alimentation ou jouets. Leur nom est envoyé au service."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Rappels produits",
+        "data": {
+          "brands": "Marques à suivre",
+          "months": "Rappels des derniers mois"
+        },
+        "data_description": {
+          "brands": "Marques sans appareil ici, par exemple alimentation ou jouets. Leur nom est envoyé au service."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Produit rappelé à la maison"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Produits rappelés"
+      },
+      "to_check": {
+        "name": "Rappels à vérifier"
+      },
+      "followed": {
+        "name": "Rappels des marques suivies"
+      },
+      "compared": {
+        "name": "Appareils comparés"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Marquer un rappel comme traité",
+      "description": "Masque un rappel une fois le produit rendu, réparé ou jeté.",
+      "fields": {
+        "reference": {
+          "name": "Référence",
+          "description": "Référence du rappel, comme dans les attributs des capteurs."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Référence",
+          "description": "Référence du rappel, comme dans les attributs des capteurs."
+        }
+      },
+      "name": "Réafficher un rappel",
+      "description": "Fait revenir un rappel marqué comme traité."
+    }
+  }
+}

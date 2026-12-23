@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Termékvisszahívások",
+        "description": "Eszközei márkáját és modelljét a Home Assistant összeveti a Franciaországban közzétett visszahívásokkal.",
+        "data": {
+          "brands": "Követett márkák",
+          "months": "Az elmúlt hónapok visszahívásai"
+        },
+        "data_description": {
+          "brands": "Itt eszközzel nem rendelkező márkák, például élelmiszer vagy játék. A nevüket elküldjük a szolgáltatásnak."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Termékvisszahívások",
+        "data": {
+          "brands": "Követett márkák",
+          "months": "Az elmúlt hónapok visszahívásai"
+        },
+        "data_description": {
+          "brands": "Itt eszközzel nem rendelkező márkák, például élelmiszer vagy játék. A nevüket elküldjük a szolgáltatásnak."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Visszahívott termék otthon"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Visszahívott termékek"
+      },
+      "to_check": {
+        "name": "Ellenőrizendő visszahívások"
+      },
+      "followed": {
+        "name": "Követett márkák visszahívásai"
+      },
+      "compared": {
+        "name": "Összevetett eszközök"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Visszahívás megjelölése elintézettként",
+      "description": "Elrejti a visszahívást, ha a terméket visszavitték, megjavították vagy kidobták.",
+      "fields": {
+        "reference": {
+          "name": "Azonosító",
+          "description": "A visszahívás azonosítója, ahogy az érzékelők attribútumaiban szerepel."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Azonosító",
+          "description": "A visszahívás azonosítója, ahogy az érzékelők attribútumaiban szerepel."
+        }
+      },
+      "name": "Visszahívás újbóli megjelenítése",
+      "description": "Visszahozza az elintézettként megjelölt visszahívást."
+    }
+  }
+}

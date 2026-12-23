@@ -1,0 +1,34 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "default": "mdi:shield-check",
+        "state": {
+          "on": "mdi:alert-decagram"
+        }
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "default": "mdi:alert-decagram"
+      },
+      "to_check": {
+        "default": "mdi:help-circle"
+      },
+      "followed": {
+        "default": "mdi:tag-search"
+      },
+      "compared": {
+        "default": "mdi:devices"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "service": "mdi:check"
+    },
+    "restore": {
+      "service": "mdi:undo"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recolhas de produtos",
+        "description": "A marca e o modelo dos seus dispositivos são comparados no Home Assistant com as recolhas publicadas em França.",
+        "data": {
+          "brands": "Marcas a seguir",
+          "months": "Recolhas dos últimos meses"
+        },
+        "data_description": {
+          "brands": "Marcas sem dispositivo aqui, por exemplo alimentos ou brinquedos. Os seus nomes são enviados ao serviço."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Recolhas de produtos",
+        "data": {
+          "brands": "Marcas a seguir",
+          "months": "Recolhas dos últimos meses"
+        },
+        "data_description": {
+          "brands": "Marcas sem dispositivo aqui, por exemplo alimentos ou brinquedos. Os seus nomes são enviados ao serviço."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Produto recolhido em casa"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Produtos recolhidos"
+      },
+      "to_check": {
+        "name": "Recolhas a verificar"
+      },
+      "followed": {
+        "name": "Recolhas das marcas seguidas"
+      },
+      "compared": {
+        "name": "Dispositivos comparados"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Marcar uma recolha como tratada",
+      "description": "Oculta uma recolha depois de o produto ser devolvido, reparado ou deitado fora.",
+      "fields": {
+        "reference": {
+          "name": "Referência",
+          "description": "Referência da recolha, como nos atributos dos sensores."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Referência",
+          "description": "Referência da recolha, como nos atributos dos sensores."
+        }
+      },
+      "name": "Mostrar novamente uma recolha",
+      "description": "Recupera uma recolha marcada como tratada."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Rechemări de produse",
+        "description": "Marca și modelul dispozitivelor dvs. sunt comparate în Home Assistant cu rechemările publicate în Franța.",
+        "data": {
+          "brands": "Mărci de urmărit",
+          "months": "Rechemări din ultimele luni"
+        },
+        "data_description": {
+          "brands": "Mărci fără dispozitiv aici, de exemplu alimente sau jucării. Numele lor sunt trimise serviciului."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Rechemări de produse",
+        "data": {
+          "brands": "Mărci de urmărit",
+          "months": "Rechemări din ultimele luni"
+        },
+        "data_description": {
+          "brands": "Mărci fără dispozitiv aici, de exemplu alimente sau jucării. Numele lor sunt trimise serviciului."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Produs rechemat acasă"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Produse rechemate"
+      },
+      "to_check": {
+        "name": "Rechemări de verificat"
+      },
+      "followed": {
+        "name": "Rechemări ale mărcilor urmărite"
+      },
+      "compared": {
+        "name": "Dispozitive comparate"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Marchează o rechemare ca rezolvată",
+      "description": "Ascunde o rechemare după ce produsul a fost returnat, reparat sau aruncat.",
+      "fields": {
+        "reference": {
+          "name": "Referință",
+          "description": "Referința rechemării, ca în atributele senzorilor."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Referință",
+          "description": "Referința rechemării, ca în atributele senzorilor."
+        }
+      },
+      "name": "Afișează din nou o rechemare",
+      "description": "Readuce o rechemare marcată ca rezolvată."
+    }
+  }
+}

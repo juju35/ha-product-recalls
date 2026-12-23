@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stiahnuté výrobky",
+        "description": "Značka a model vašich zariadení sa v Home Assistant porovnávajú so stiahnutiami zverejnenými vo Francúzsku.",
+        "data": {
+          "brands": "Sledované značky",
+          "months": "Stiahnutia za posledné mesiace"
+        },
+        "data_description": {
+          "brands": "Značky bez zariadenia, napríklad potraviny alebo hračky. Ich názvy sa posielajú službe."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stiahnuté výrobky",
+        "data": {
+          "brands": "Sledované značky",
+          "months": "Stiahnutia za posledné mesiace"
+        },
+        "data_description": {
+          "brands": "Značky bez zariadenia, napríklad potraviny alebo hračky. Ich názvy sa posielajú službe."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Stiahnutý výrobok doma"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Stiahnuté výrobky"
+      },
+      "to_check": {
+        "name": "Stiahnutia na overenie"
+      },
+      "followed": {
+        "name": "Stiahnutia sledovaných značiek"
+      },
+      "compared": {
+        "name": "Porovnané zariadenia"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Označiť stiahnutie ako vybavené",
+      "description": "Skryje stiahnutie po vrátení, oprave alebo vyhodení výrobku.",
+      "fields": {
+        "reference": {
+          "name": "Referencia",
+          "description": "Referencia stiahnutia ako v atribútoch senzorov."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Referencia",
+          "description": "Referencia stiahnutia ako v atribútoch senzorov."
+        }
+      },
+      "name": "Znova zobraziť stiahnutie",
+      "description": "Vráti stiahnutie označené ako vybavené."
+    }
+  }
+}

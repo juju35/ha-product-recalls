@@ -1,0 +1,14 @@
+handle:
+  fields:
+    reference:
+      required: true
+      example: 2026-12-0101
+      selector:
+        text:
+restore:
+  fields:
+    reference:
+      required: true
+      example: 2026-12-0101
+      selector:
+        text:

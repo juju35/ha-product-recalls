@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Produkttilbagekaldelser",
+        "description": "Mærke og model på dine enheder sammenlignes i Home Assistant med de tilbagekaldelser, der offentliggøres i Frankrig.",
+        "data": {
+          "brands": "Mærker at følge",
+          "months": "Tilbagekaldelser fra de seneste måneder"
+        },
+        "data_description": {
+          "brands": "Mærker uden enhed her, for eksempel fødevarer eller legetøj. Deres navne sendes til tjenesten."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Produkttilbagekaldelser",
+        "data": {
+          "brands": "Mærker at følge",
+          "months": "Tilbagekaldelser fra de seneste måneder"
+        },
+        "data_description": {
+          "brands": "Mærker uden enhed her, for eksempel fødevarer eller legetøj. Deres navne sendes til tjenesten."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Tilbagekaldt produkt i hjemmet"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Tilbagekaldte produkter"
+      },
+      "to_check": {
+        "name": "Tilbagekaldelser at tjekke"
+      },
+      "followed": {
+        "name": "Tilbagekaldelser fra fulgte mærker"
+      },
+      "compared": {
+        "name": "Sammenlignede enheder"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Markér en tilbagekaldelse som håndteret",
+      "description": "Skjuler en tilbagekaldelse, når produktet er returneret, repareret eller smidt ud.",
+      "fields": {
+        "reference": {
+          "name": "Reference",
+          "description": "Tilbagekaldelsens reference, som i sensorernes attributter."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Reference",
+          "description": "Tilbagekaldelsens reference, som i sensorernes attributter."
+        }
+      },
+      "name": "Vis en tilbagekaldelse igen",
+      "description": "Henter en tilbagekaldelse markeret som håndteret tilbage."
+    }
+  }
+}

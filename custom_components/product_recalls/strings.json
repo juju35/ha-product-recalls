@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Product recalls",
+        "description": "The brand and model of your devices are compared with the recalls published in France, inside Home Assistant.",
+        "data": {
+          "brands": "Brands to follow",
+          "months": "Recalls of the last months"
+        },
+        "data_description": {
+          "brands": "Brands without a device here, for example food or toys. Their names are sent to the service."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Product recalls",
+        "data": {
+          "brands": "Brands to follow",
+          "months": "Recalls of the last months"
+        },
+        "data_description": {
+          "brands": "Brands without a device here, for example food or toys. Their names are sent to the service."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Recalled product at home"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Recalled products"
+      },
+      "to_check": {
+        "name": "Recalls to check"
+      },
+      "followed": {
+        "name": "Recalls of followed brands"
+      },
+      "compared": {
+        "name": "Devices compared"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Mark a recall as handled",
+      "description": "Hides a recall once the product has been returned, repaired or thrown away.",
+      "fields": {
+        "reference": {
+          "name": "Reference",
+          "description": "Reference of the recall, as in the attributes of the sensors."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Reference",
+          "description": "Reference of the recall, as in the attributes of the sensors."
+        }
+      },
+      "name": "Show a recall again",
+      "description": "Brings back a recall marked as handled."
+    }
+  }
+}
