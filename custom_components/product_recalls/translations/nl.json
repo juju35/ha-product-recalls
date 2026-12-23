@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Productterugroepingen",
+        "description": "Merk en model van uw apparaten worden in Home Assistant vergeleken met de terugroepingen die in Frankrijk zijn gepubliceerd.",
+        "data": {
+          "brands": "Te volgen merken",
+          "months": "Terugroepingen van de laatste maanden"
+        },
+        "data_description": {
+          "brands": "Merken zonder apparaat hier, bijvoorbeeld voeding of speelgoed. Hun namen worden naar de dienst gestuurd."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Productterugroepingen",
+        "data": {
+          "brands": "Te volgen merken",
+          "months": "Terugroepingen van de laatste maanden"
+        },
+        "data_description": {
+          "brands": "Merken zonder apparaat hier, bijvoorbeeld voeding of speelgoed. Hun namen worden naar de dienst gestuurd."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Teruggeroepen product in huis"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Teruggeroepen producten"
+      },
+      "to_check": {
+        "name": "Te controleren terugroepingen"
+      },
+      "followed": {
+        "name": "Terugroepingen van gevolgde merken"
+      },
+      "compared": {
+        "name": "Vergeleken apparaten"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Terugroeping als afgehandeld markeren",
+      "description": "Verbergt een terugroeping zodra het product is teruggebracht, gerepareerd of weggegooid.",
+      "fields": {
+        "reference": {
+          "name": "Referentie",
+          "description": "Referentie van de terugroeping, zoals in de attributen van de sensoren."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Referentie",
+          "description": "Referentie van de terugroeping, zoals in de attributen van de sensoren."
+        }
+      },
+      "name": "Terugroeping weer tonen",
+      "description": "Haalt een als afgehandeld gemarkeerde terugroeping terug."
+    }
+  }
+}

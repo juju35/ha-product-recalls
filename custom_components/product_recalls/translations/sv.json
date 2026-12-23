@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Produktåterkallelser",
+        "description": "Märke och modell på dina enheter jämförs i Home Assistant med de återkallelser som publiceras i Frankrike.",
+        "data": {
+          "brands": "Märken att följa",
+          "months": "Återkallelser från de senaste månaderna"
+        },
+        "data_description": {
+          "brands": "Märken utan enhet här, till exempel mat eller leksaker. Deras namn skickas till tjänsten."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Produktåterkallelser",
+        "data": {
+          "brands": "Märken att följa",
+          "months": "Återkallelser från de senaste månaderna"
+        },
+        "data_description": {
+          "brands": "Märken utan enhet här, till exempel mat eller leksaker. Deras namn skickas till tjänsten."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Återkallad produkt hemma"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Återkallade produkter"
+      },
+      "to_check": {
+        "name": "Återkallelser att kontrollera"
+      },
+      "followed": {
+        "name": "Återkallelser från följda märken"
+      },
+      "compared": {
+        "name": "Jämförda enheter"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Markera en återkallelse som hanterad",
+      "description": "Döljer en återkallelse när produkten har lämnats tillbaka, reparerats eller slängts.",
+      "fields": {
+        "reference": {
+          "name": "Referens",
+          "description": "Återkallelsens referens, som i sensorernas attribut."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Referens",
+          "description": "Återkallelsens referens, som i sensorernas attribut."
+        }
+      },
+      "name": "Visa en återkallelse igen",
+      "description": "Tar tillbaka en återkallelse som markerats som hanterad."
+    }
+  }
+}

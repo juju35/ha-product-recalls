@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Produktrückrufe",
+        "description": "Marke und Modell Ihrer Geräte werden in Home Assistant mit den in Frankreich veröffentlichten Rückrufen verglichen.",
+        "data": {
+          "brands": "Beobachtete Marken",
+          "months": "Rückrufe der letzten Monate"
+        },
+        "data_description": {
+          "brands": "Marken ohne Gerät hier, zum Beispiel Lebensmittel oder Spielzeug. Ihre Namen werden an den Dienst gesendet."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Produktrückrufe",
+        "data": {
+          "brands": "Beobachtete Marken",
+          "months": "Rückrufe der letzten Monate"
+        },
+        "data_description": {
+          "brands": "Marken ohne Gerät hier, zum Beispiel Lebensmittel oder Spielzeug. Ihre Namen werden an den Dienst gesendet."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Zurückgerufenes Produkt zu Hause"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Zurückgerufene Produkte"
+      },
+      "to_check": {
+        "name": "Zu prüfende Rückrufe"
+      },
+      "followed": {
+        "name": "Rückrufe beobachteter Marken"
+      },
+      "compared": {
+        "name": "Verglichene Geräte"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Rückruf als erledigt markieren",
+      "description": "Blendet einen Rückruf aus, sobald das Produkt zurückgegeben, repariert oder entsorgt wurde.",
+      "fields": {
+        "reference": {
+          "name": "Referenz",
+          "description": "Referenz des Rückrufs, wie in den Attributen der Sensoren."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Referenz",
+          "description": "Referenz des Rückrufs, wie in den Attributen der Sensoren."
+        }
+      },
+      "name": "Rückruf wieder anzeigen",
+      "description": "Holt einen als erledigt markierten Rückruf zurück."
+    }
+  }
+}

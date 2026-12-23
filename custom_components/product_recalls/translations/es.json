@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Retiradas de productos",
+        "description": "La marca y el modelo de sus dispositivos se comparan en Home Assistant con las retiradas publicadas en Francia.",
+        "data": {
+          "brands": "Marcas que seguir",
+          "months": "Retiradas de los últimos meses"
+        },
+        "data_description": {
+          "brands": "Marcas sin dispositivo aquí, por ejemplo alimentos o juguetes. Sus nombres se envían al servicio."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Retiradas de productos",
+        "data": {
+          "brands": "Marcas que seguir",
+          "months": "Retiradas de los últimos meses"
+        },
+        "data_description": {
+          "brands": "Marcas sin dispositivo aquí, por ejemplo alimentos o juguetes. Sus nombres se envían al servicio."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Producto retirado en casa"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Productos retirados"
+      },
+      "to_check": {
+        "name": "Retiradas por comprobar"
+      },
+      "followed": {
+        "name": "Retiradas de marcas seguidas"
+      },
+      "compared": {
+        "name": "Dispositivos comparados"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Marcar una retirada como resuelta",
+      "description": "Oculta una retirada cuando el producto se ha devuelto, reparado o tirado.",
+      "fields": {
+        "reference": {
+          "name": "Referencia",
+          "description": "Referencia de la retirada, como en los atributos de los sensores."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Referencia",
+          "description": "Referencia de la retirada, como en los atributos de los sensores."
+        }
+      },
+      "name": "Volver a mostrar una retirada",
+      "description": "Recupera una retirada marcada como resuelta."
+    }
+  }
+}

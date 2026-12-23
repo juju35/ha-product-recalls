@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Preču atsaukumi",
+        "description": "Jūsu ierīču zīmols un modelis Home Assistant tiek salīdzināti ar Francijā publicētajiem atsaukumiem.",
+        "data": {
+          "brands": "Sekojamie zīmoli",
+          "months": "Pēdējo mēnešu atsaukumi"
+        },
+        "data_description": {
+          "brands": "Zīmoli bez ierīces šeit, piemēram, pārtika vai rotaļlietas. To nosaukumi tiek nosūtīti pakalpojumam."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Preču atsaukumi",
+        "data": {
+          "brands": "Sekojamie zīmoli",
+          "months": "Pēdējo mēnešu atsaukumi"
+        },
+        "data_description": {
+          "brands": "Zīmoli bez ierīces šeit, piemēram, pārtika vai rotaļlietas. To nosaukumi tiek nosūtīti pakalpojumam."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Atsaukta prece mājās"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Atsauktās preces"
+      },
+      "to_check": {
+        "name": "Pārbaudāmie atsaukumi"
+      },
+      "followed": {
+        "name": "Sekoto zīmolu atsaukumi"
+      },
+      "compared": {
+        "name": "Salīdzinātās ierīces"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Atzīmēt atsaukumu kā nokārtotu",
+      "description": "Paslēpj atsaukumu, kad prece ir atdota, salabota vai izmesta.",
+      "fields": {
+        "reference": {
+          "name": "Atsauce",
+          "description": "Atsaukuma atsauce, kā sensoru atribūtos."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Atsauce",
+          "description": "Atsaukuma atsauce, kā sensoru atribūtos."
+        }
+      },
+      "name": "Rādīt atsaukumu vēlreiz",
+      "description": "Atgriež atsaukumu, kas atzīmēts kā nokārtots."
+    }
+  }
+}

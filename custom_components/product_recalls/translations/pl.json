@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wycofane produkty",
+        "description": "Marka i model Twoich urządzeń są porównywane w Home Assistant z wycofaniami ogłoszonymi we Francji.",
+        "data": {
+          "brands": "Obserwowane marki",
+          "months": "Wycofania z ostatnich miesięcy"
+        },
+        "data_description": {
+          "brands": "Marki bez urządzenia tutaj, na przykład żywność lub zabawki. Ich nazwy są wysyłane do usługi."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Wycofane produkty",
+        "data": {
+          "brands": "Obserwowane marki",
+          "months": "Wycofania z ostatnich miesięcy"
+        },
+        "data_description": {
+          "brands": "Marki bez urządzenia tutaj, na przykład żywność lub zabawki. Ich nazwy są wysyłane do usługi."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Wycofany produkt w domu"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Wycofane produkty"
+      },
+      "to_check": {
+        "name": "Wycofania do sprawdzenia"
+      },
+      "followed": {
+        "name": "Wycofania obserwowanych marek"
+      },
+      "compared": {
+        "name": "Porównane urządzenia"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Oznacz wycofanie jako załatwione",
+      "description": "Ukrywa wycofanie, gdy produkt został zwrócony, naprawiony lub wyrzucony.",
+      "fields": {
+        "reference": {
+          "name": "Numer",
+          "description": "Numer wycofania, jak w atrybutach czujników."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Numer",
+          "description": "Numer wycofania, jak w atrybutach czujników."
+        }
+      },
+      "name": "Pokaż wycofanie ponownie",
+      "description": "Przywraca wycofanie oznaczone jako załatwione."
+    }
+  }
+}

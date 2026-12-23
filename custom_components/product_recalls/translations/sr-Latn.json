@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opozivi proizvoda",
+        "description": "Marka i model vaših uređaja upoređuju se u programu sa opozivima objavljenim u Francuskoj.",
+        "data": {
+          "brands": "Marke za praćenje",
+          "months": "Opozivi poslednjih meseci"
+        },
+        "data_description": {
+          "brands": "Marke bez uređaja ovde, na primer hrana ili igračke. Njihova imena se šalju servisu."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opozivi proizvoda",
+        "data": {
+          "brands": "Marke za praćenje",
+          "months": "Opozivi poslednjih meseci"
+        },
+        "data_description": {
+          "brands": "Marke bez uređaja ovde, na primer hrana ili igračke. Njihova imena se šalju servisu."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recall": {
+        "name": "Opozvan proizvod u kući"
+      }
+    },
+    "sensor": {
+      "recalled": {
+        "name": "Opozvani proizvodi"
+      },
+      "to_check": {
+        "name": "Opozivi za proveru"
+      },
+      "followed": {
+        "name": "Opozivi praćenih marki"
+      },
+      "compared": {
+        "name": "Upoređeni uređaji"
+      }
+    }
+  },
+  "services": {
+    "handle": {
+      "name": "Označi opoziv kao rešen",
+      "description": "Sakriva opoziv kada je proizvod vraćen, popravljen ili bačen.",
+      "fields": {
+        "reference": {
+          "name": "Oznaka",
+          "description": "Oznaka opoziva, kao u atributima senzora."
+        }
+      }
+    },
+    "restore": {
+      "fields": {
+        "reference": {
+          "name": "Oznaka",
+          "description": "Oznaka opoziva, kao u atributima senzora."
+        }
+      },
+      "name": "Ponovo prikaži opoziv",
+      "description": "Vraća opoziv označen kao rešen."
+    }
+  }
+}
