@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-product-recalls/main/custom_components/product_recalls/brand/icon.png" alt="Product Recalls" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-product-recalls">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Home Assistant integration that tells you when **a product you own is recalled** in France: the brand and the model of your devices are compared, every half day, with the public register RappelConso. With a **Lovelace card** that says what the risk is, what to do and until when you can be refunded.
 
 The comparison is made **inside Home Assistant**: the list of your devices is never sent anywhere.
